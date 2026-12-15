@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ol>
+            {% for ancestor_path in section.ancestors %}
+                {% set ancestor = get_section(path=ancestor_path) %}
+                <li>
+                    <a href="{{ ancestor.permalink }}">{{ ancestor.title }}</a>
+                </li>
+            {% endfor %}
+            <li aria-current="page">{{ section.title }}</li>
+        </ol>
+    </nav>
+
+    <h1>{{ section.title }}</h1>
+
+    <ul>
+        {% for path in section.subsections %}
+            {% set subsection = get_section(path=path) %}
+            <li>
+                <a href="{{ subsection.permalink }}">{{ subsection.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <ul>
+        {% for page in section.pages %}
+            <li>
+                <a href="{{ page.permalink }}">{{ page.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock content %}

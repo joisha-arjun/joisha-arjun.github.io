@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ol>
+            {% for ancestor_path in section.ancestors %}
+                {% set ancestor = get_section(path=ancestor_path) %}
+                <li>
+                    <a href="{{ ancestor.permalink }}">{{ ancestor.title }}</a>
+                </li>
+            {% endfor %}
+            <li aria-current="page">{{ section.title }}</li>
+        </ol>
+    </nav>
+
+    <h1>{{ section.title }}</h1>
+
+    <div class="blog-feed">
+        {% for page in paginator.pages %}
+            <article class="blog-entry">
+                <h2>
+                    <a href="{{ page.permalink }}">{{ page.title }}</a>
+                </h2>
+
+                <div class="blog-preview">
+                    {% if page.summary %}
+                        {{ page.summary | safe }}
+                    {% elif page.description %}
+                        {{ page.description }}
+                    {% else %}
+                        {{ page.content | striptags | truncate(length=450) }}
+                    {% endif %}
+                </div>
+
+                <div class="blog-meta">
+                    {{ page.date | date(format="%B %d, %Y") }}
+                    <span class="reading-time">{{ page.reading_time }} min read</span>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% endblock content %}
+
+{% block pagination %}
+    {% if paginator.number_pagers > 1 %}
+        <nav class="blog-pagination" aria-label="Pagination">
+            <div class="pagination-previous">
+                {% if paginator.previous %}
+                    <a href="{{ paginator.first }}"
+                       aria-label="First page">«</a>
+                    <a href="{{ paginator.previous }}"
+                       aria-label="Previous page">‹</a>
+                {% endif %}
+            </div>
+
+            <span>
+                Page {{ paginator.current_index }}
+                of {{ paginator.number_pagers }}
+            </span>
+
+            <div class="pagination-next">
+                {% if paginator.next %}
+                    <a href="{{ paginator.next }}"
+                       aria-label="Next page">›</a>
+                    <a href="{{ paginator.last }}"
+                       aria-label="Last page">»</a>
+                {% endif %}
+            </div>
+        </nav>
+    {% endif %}
+{% endblock pagination %}

@@ -1,0 +1,10 @@
+
+# Local files
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+
+# Zola build output
+/public/

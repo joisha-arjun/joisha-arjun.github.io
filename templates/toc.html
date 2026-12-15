@@ -1,0 +1,21 @@
+{% if toc %}
+    <nav class="table-of-contents" aria-label="Table of contents">
+        <ul>
+            {% for heading in toc %}
+                <li>
+                    <a href="#{{ heading.id }}">{{ heading.title }}</a>
+
+                    {% if heading.children %}
+                        <ul>
+                            {% for child in heading.children %}
+                                <li>
+                                    <a href="#{{ child.id }}">{{ child.title }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endif %}

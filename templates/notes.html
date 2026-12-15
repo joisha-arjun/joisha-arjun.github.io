@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Notes</li>
+        </ol>
+    </nav>
+
+    <h1>{{ section.title }}</h1>
+
+    {% set toc = section.toc %}
+    {% include "toc.html" %}
+
+    <article>
+        {{ section.content | safe }}
+    </article>
+{% endblock content %}
