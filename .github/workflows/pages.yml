@@ -1,57 +1,37 @@
-name: Build and deploy website
+name: Deploy Site to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
   build:
-    permissions:
-      contents: read
-      pages: read
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Install Zola
-        env:
-          ZOLA_VERSION: 0.23.6
-        run: |
-          curl --fail --silent --show-error --location \
-            "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
-            --output "$RUNNER_TEMP/zola.tar.gz"
-          printf '%s  %s\n' \
-            '8f5132b3522412d04e395e0b25f6d68613ad272a873e54a2b3ebf664873024a4' \
-            "$RUNNER_TEMP/zola.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/zola.tar.gz" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-
-      - name: Build website
-        run: zola build
-
-      - name: Configure GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
-      - name: Upload GitHub Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v7.0.1
         with:
-          path: public
-
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+          cache: pip
+      - uses: typst-community/setup-typst@v5.3.2
+        with:
+          typst-version: '0.15.1'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m src.build
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -63,4 +43,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
