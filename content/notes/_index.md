@@ -3,14 +3,12 @@ title = "Notes"
 template = "notes.html"
 +++
 
-Here is a collection of my mathematical notes and expository writings.
-
-## Mathematical expositions
-
-- [Real Analysis](/real-analysis/) — Notes based on Rudin.
-- Abstract Algebra — In preparation.
-- Linear Algebra — In preparation.
-
-## Competition mathematics
+Here is a collection of my various notes and writings.
 
 ## Lecture notes
+
+## Mathematical writing
+
+- [Real Analysis](/real-analysis/) — Notes in progress.
+- Abstract Algebra — Notes in progress.
+- Linear Algebra — Notes in progress.
